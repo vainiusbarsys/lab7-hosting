@@ -1,0 +1,30 @@
+# Lab 7 – PHP + MariaDB stack for the VU hosting "Dockge" tool.
+# Paste into a new stack (e.g. "lab7"), then put diag.php into ./site on the virtual server.
+services:
+  web:
+    image: php:8.3-apache
+    # The official PHP image has no MySQL driver, so install it before Apache starts.
+    command: sh -c "docker-php-ext-install pdo_mysql >/dev/null && apache2-foreground"
+    ports:
+      - "80:80"          # VU hosting routes domain traffic to port 80
+    volumes:
+      - ./site:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_NAME: lab7
+      DB_USER: lab7
+      DB_PASS: change-me-123
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: lab7
+      MARIADB_USER: lab7
+      MARIADB_PASSWORD: change-me-123
+      MARIADB_ROOT_PASSWORD: change-me-root-456
+    volumes:
+      - ./db-data:/var/lib/mysql
+    restart: unless-stopped

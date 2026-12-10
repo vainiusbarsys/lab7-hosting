@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 7 – Hosting test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    code { background: #f2f2f2; padding: .1rem .3rem; border-radius: .2rem; }
+    #js { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Lab 7 – Hosting test page</h1>
+  <p>This static page tests what a hosting platform can serve.</p>
+  <ul>
+    <li>HTML and CSS: working if this page is styled.</li>
+    <li>JavaScript: <span id="js">not running</span></li>
+    <li>Protocol: <span id="proto"></span></li>
+    <li>PHP and database: open <a href="diag.php">diag.php</a>. On a static host the PHP code
+      is shown or downloaded instead of being run.</li>
+  </ul>
+  <script>
+    document.getElementById('js').textContent = 'running';
+    document.getElementById('proto').textContent = location.protocol.replace(':', '').toUpperCase();
+  </script>
+</body>
+</html>
